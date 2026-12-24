@@ -1,0 +1,34 @@
+---
+// Hero picture: a large nitrogen molecule (N≡N) with ammonia molecules further away.
+const ammonia = [
+  { x: 150, y: 120, s: 0.62, r: -14, o: 0.55 },
+  { x: 610, y: 500, s: 0.85, r: 28, o: 0.8 },
+  { x: 700, y: 70, s: 0.4, r: 50, o: 0.45 },
+];
+---
+<svg viewBox="0 0 760 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs>
+    <radialGradient id="n" cx=".34" cy=".28" r=".8">
+      <stop offset="0" stop-color="#a9b5ff" /><stop offset=".45" stop-color="#4c62f5" /><stop offset="1" stop-color="#1120a0" />
+    </radialGradient>
+    <radialGradient id="h" cx=".34" cy=".28" r=".8">
+      <stop offset="0" stop-color="#fff" /><stop offset=".55" stop-color="#e3e7ff" /><stop offset="1" stop-color="#8f9ce8" />
+    </radialGradient>
+    <linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" /><stop offset="1" stop-color="#a5b0fa" /></linearGradient>
+  </defs>
+  {ammonia.map((m) => (
+    <g transform={`translate(${m.x} ${m.y}) rotate(${m.r}) scale(${m.s})`} opacity={m.o}>
+      <path d="M0 0L-78 44M0 0L78 44M0 0L6 92" stroke="#c4ccff" stroke-width="13" />
+      <circle cx="-78" cy="44" r="27" fill="url(#h)" /><circle cx="78" cy="44" r="27" fill="url(#h)" />
+      <circle r="48" fill="url(#n)" /><circle cx="6" cy="92" r="30" fill="url(#h)" />
+    </g>
+  ))}
+  <g transform="translate(400 300) rotate(-24)">
+    <rect x="-120" y="-52" width="240" height="22" fill="url(#b)" />
+    <rect x="-120" y="-11" width="240" height="22" fill="url(#b)" />
+    <rect x="-120" y="30" width="240" height="22" fill="url(#b)" />
+  </g>
+  <circle cx="236" cy="373" r="136" fill="url(#n)" />
+  <circle cx="564" cy="227" r="136" fill="url(#n)" />
+</svg>
+<style>svg { display: block; width: 100%; height: 100%; }</style>

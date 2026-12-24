@@ -1,0 +1,8 @@
+name: Nitro Fuel Lab
+tagline: "Sample tagline: one or two sentences on what the lab does and why it matters."
+description: Research group website of Nitro Fuel Lab.
+affiliation: Sample department, sample university
+address: Sample street address, city, country
+# Turn off when the sample content has been replaced. While it is on, the site
+# shows a "Preview" bar and asks search engines not to list it.
+preview: true

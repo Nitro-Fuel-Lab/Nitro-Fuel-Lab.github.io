@@ -1,0 +1,73 @@
+---
+import Base from '../layouts/Base.astro';
+import Feed from '../components/Feed.astro';
+import Molecules from '../components/Molecules.astro';
+import Paper from '../components/Paper.astro';
+import Tags from '../components/Tags.astro';
+import { getFeed, getPapers, getSite, getTopics } from '../lib/data';
+
+const site = await getSite();
+const feed = (await getFeed()).slice(0, 5);
+const topics = await getTopics();
+const featured = (await getPapers()).filter((p) => p.data.featured).slice(0, 4);
+---
+<Base>
+  <section class="hero">
+    <div class="text">
+      <h1>{site.name}</h1>
+      <p>{site.tagline}</p>
+      <div class="go"><a class="main" href="/research/">See our research</a><a href="/publications/">Publications</a></div>
+    </div>
+    <div class="art"><Molecules /></div>
+  </section>
+  <section class="wrap band">
+    <div>
+      <div class="head"><h2>Latest</h2><a href="/news/">All news and events</a></div>
+      <Feed items={feed} />
+    </div>
+  </section>
+  <section class="wrap topics">
+    <div>
+      <h2>What we work on</h2>
+      <ul>
+        {topics.map((t) => (
+          <li>
+            <h3><a href={`/research/#${t.id}`}>{t.data.title}</a></h3>
+            <p>{t.data.summary}</p>
+            <Tags sample={t.data.sample} />
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+  {featured.length > 0 && (
+    <section class="wrap band">
+      <div>
+        <div class="head"><h2>Selected papers</h2><a href="/publications/">All publications</a></div>
+        <ul class="rows">{featured.map((paper) => <li><Paper paper={paper} /></li>)}</ul>
+      </div>
+    </section>
+  )}
+</Base>
+<style>
+  .hero { background: var(--blue); color: #fff; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); min-height: min(600px, 74vh); overflow: hidden; }
+  .text { align-self: center; padding: 48px 24px 48px max(var(--gutter), calc((100vw - 1160px) / 2)); }
+  h1 { font-size: clamp(2.8rem, 6.4vw, 5rem); line-height: 1; }
+  .text p { font-size: clamp(1.1rem, 1.7vw, 1.35rem); line-height: 1.5; margin-top: 22px; max-width: 34ch; }
+  .go { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; margin-top: 30px; }
+  .go a { color: #fff; font-weight: 600; padding-block: 11px; }
+  .go .main { background: #fff; color: #1b2cb4; padding-inline: 22px; border-radius: 8px; text-decoration: none; }
+  .go .main:hover { background: #e8eaff; }
+  .art { position: relative; }
+  .art > :global(svg) { position: absolute; inset: 0; }
+  @media (max-width: 760px) {
+    .hero { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+    .text { padding: 40px var(--gutter) 12px; }
+    .art { height: 260px; }
+  }
+  .topics { background: var(--deep); color: #dfe2ff; padding-block: clamp(44px, 6vw, 84px); }
+  .topics h2, .topics h3 a { color: #fff; }
+  .topics ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 36px 44px; margin-top: 30px; }
+  .topics h3 { font-size: 1.35rem; }
+  .topics p { margin-block: 10px 12px; }
+</style>

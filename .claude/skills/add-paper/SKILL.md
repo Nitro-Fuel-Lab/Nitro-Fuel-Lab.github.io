@@ -1,0 +1,8 @@
+---
+name: add-paper
+description: Add one or more papers to the lab website from their DOIs. Use when someone gives a DOI or says a paper was published.
+---
+1. For each DOI run `npm run add-paper -- <doi>`. Add `--featured` if asked to highlight it, and `--topics <id>,<id>` with file names from `src/content/research` when the topic is clear from the title. If it is not clear, leave topics empty and say so.
+2. If the network blocks api.crossref.org, do not type the details from memory. Ask the person to use Actions → Add a paper, or to allow that host.
+3. Compare the authors with `src/content/members`. If a member is spelled differently on the paper, add that spelling to the member's `aliases`, so the name is bold and linked. Ask when it could be another person.
+4. Run `npm run build`, then commit and open a pull request. The paper also appears in News by itself: do not write a news post for it.

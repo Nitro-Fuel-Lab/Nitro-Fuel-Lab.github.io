@@ -1,0 +1,10 @@
+title: "Sample paper A: the real title is filled in from the DOI"
+authors:
+  - Sample Researcher
+  - Outside Coauthor
+  - Sample Lead
+journal: Sample Journal
+date: 2026-10-01
+topics: [topic-one]
+featured: true
+sample: true

@@ -1,0 +1,174 @@
+# Forms for editing the site at https://app.pagescms.org
+# The fields here must match src/content.config.ts.
+media:
+  input: src/assets/uploads
+  output: ../../assets/uploads
+  extensions: [jpg, jpeg, png, webp]
+  rename: safe
+
+settings:
+  content:
+    merge: true
+
+actions:
+  - name: add-paper
+    label: Add a paper by DOI
+    workflow: add-paper.yml
+    ref: main
+    fields:
+      - { name: doi, label: DOI, type: text, required: true }
+      - { name: featured, label: Show on the home page, type: checkbox }
+
+content:
+  - name: news
+    label: News & events
+    type: collection
+    path: src/content/news
+    filename: '{year}-{month}-{primary}.md'
+    view: { fields: [title, kind, date], primary: title, sort: [date, title], default: { sort: date, order: desc } }
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: kind, label: Type, type: select, required: true, default: News, options: { values: [News, Event] } }
+      - { name: date, label: Date (first day of an event), type: date, required: true }
+      - { name: endDate, label: Last day (events longer than one day), type: date, default: '' }
+      - { name: location, label: Place, type: string }
+      - { name: link, label: Link, type: string }
+      - { name: image, label: Picture, type: image }
+      - { name: imageAlt, label: What the picture shows, type: string }
+      - { name: sample, label: Sample content, type: boolean, default: false }
+      - { name: body, label: Text, type: rich-text }
+
+  - name: publications
+    label: Publications
+    type: collection
+    path: src/content/publications
+    format: yaml
+    filename: '{year}-{primary}.yml'
+    view: { fields: [title, journal, date], primary: title, sort: [date, title], default: { sort: date, order: desc } }
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: authors, label: Authors (in order), type: string, required: true, list: { min: 1 } }
+      - { name: journal, label: Journal, type: string, required: true }
+      - { name: date, label: Publication date, type: date, required: true }
+      - { name: volume, label: Volume, type: string }
+      - { name: pages, label: Pages or article number, type: string }
+      - { name: doi, label: DOI (starts with 10.), type: string }
+      - { name: link, label: Link (only if there is no DOI), type: string }
+      - { name: topics, label: Research topics, type: reference, options: { collection: research, multiple: true, value: '{basename}', label: '{primary}', search: fields.title } }
+      - { name: featured, label: Show on the home page, type: boolean, default: false }
+      - { name: sample, label: Sample content, type: boolean, default: false }
+
+  - name: members
+    label: Members
+    type: collection
+    path: src/content/members
+    format: yaml
+    filename: '{primary}.yml'
+    view: { fields: [name, role, left], primary: name, sort: [name, role] }
+    fields:
+      - { name: name, label: Full name, type: string, required: true }
+      - name: role
+        label: Role
+        type: select
+        required: true
+        options: { values: [Principal investigator, Researcher, PhD student, Master's student, Undergraduate student, Staff] }
+      - { name: title, label: Title shown instead of the role, type: string }
+      - { name: aliases, label: Other spellings used on papers, type: string, list: true }
+      - { name: photo, label: Photo, type: image }
+      - { name: bio, label: Short biography, type: text }
+      - { name: email, label: Email (public), type: string }
+      - { name: orcid, label: ORCID (0000-0000-0000-0000), type: string }
+      - { name: website, label: Personal website, type: string }
+      - { name: joined, label: Year joined, type: number }
+      - { name: left, label: Year left (moves the person to Alumni), type: number }
+      - { name: now, label: Position after leaving, type: string }
+      - { name: order, label: Order (small numbers come first), type: number, default: 100 }
+      - { name: sample, label: Sample content, type: boolean, default: false }
+
+  - name: awards
+    label: Awards
+    type: collection
+    path: src/content/awards
+    format: yaml
+    filename: '{year}-{primary}.yml'
+    view: { fields: [title, date], primary: title, sort: [date, title], default: { sort: date, order: desc } }
+    fields:
+      - { name: title, label: Award, type: string, required: true }
+      - { name: recipients, label: Recipients, type: string, list: true }
+      - { name: organization, label: Given by, type: string, required: true }
+      - { name: date, label: Date, type: date, required: true }
+      - { name: description, label: Description, type: text }
+      - { name: link, label: Link, type: string }
+      - { name: sample, label: Sample content, type: boolean, default: false }
+
+  - name: collaborations
+    label: Collaborations
+    type: collection
+    path: src/content/collaborations
+    format: yaml
+    filename: '{primary}.yml'
+    view: { fields: [name, country, date], primary: name, sort: [date, name], default: { sort: date, order: desc } }
+    fields:
+      - { name: name, label: Partner, type: string, required: true }
+      - { name: country, label: Country, type: string, required: true }
+      - { name: description, label: What you do together, type: text, required: true }
+      - { name: date, label: Start date, type: date, required: true }
+      - { name: logo, label: Logo, type: image }
+      - { name: link, label: Website, type: string }
+      - { name: sample, label: Sample content, type: boolean, default: false }
+
+  - name: photos
+    label: Photos
+    type: collection
+    path: src/content/photos
+    format: yaml
+    filename: '{year}-{primary}.yml'
+    view: { fields: [title, date], primary: title, sort: [date, title], default: { sort: date, order: desc } }
+    fields:
+      - { name: title, label: Album title, type: string, required: true }
+      - { name: date, label: Date, type: date, required: true }
+      - { name: description, label: Description, type: text }
+      - { name: images, label: Photos, type: image, required: true, options: { multiple: { max: 20 }, maxsize: 5MB } }
+      - { name: more, label: Link to the full album, type: string }
+      - { name: sample, label: Sample content, type: boolean, default: false }
+
+  - name: research
+    label: Research topics
+    type: collection
+    path: src/content/research
+    format: yaml
+    filename: '{primary}.yml'
+    view: { fields: [title, order], primary: title, sort: [order, title], default: { sort: order, order: asc } }
+    fields:
+      - { name: title, label: Topic, type: string, required: true }
+      - { name: summary, label: One-sentence summary, type: text, required: true }
+      - { name: details, label: Details, type: text }
+      - { name: image, label: Picture, type: image }
+      - { name: imageAlt, label: What the picture shows, type: string }
+      - { name: order, label: Order (small numbers come first), type: number, default: 100 }
+      - { name: sample, label: Sample content, type: boolean, default: false }
+
+  - name: about
+    label: About us
+    type: file
+    path: src/content/pages/about.md
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: photo, label: Group photo, type: image }
+      - { name: photoAlt, label: What the photo shows, type: string }
+      - { name: sample, label: Sample content, type: boolean, default: false }
+      - { name: body, label: Text, type: rich-text }
+
+  - name: site
+    label: Lab name and contact
+    type: file
+    path: src/content/site/site.yml
+    format: yaml
+    fields:
+      - { name: name, label: Lab name, type: string, required: true }
+      - { name: tagline, label: Introduction on the home page, type: text, required: true }
+      - { name: description, label: Description for Google, type: text, required: true }
+      - { name: affiliation, label: Department and university, type: string }
+      - { name: address, label: Address, type: string }
+      - { name: email, label: Contact email (public), type: string }
+      - { name: preview, label: Preview mode (shows the sample-content bar and hides the site from Google), type: boolean, default: false }

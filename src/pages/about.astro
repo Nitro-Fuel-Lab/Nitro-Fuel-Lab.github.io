@@ -11,7 +11,7 @@ if (!page) throw new Error('src/content/pages/about.md is missing');
 const { Content } = await render(page);
 const lead = (await getMembers()).find((m) => m.data.role === 'Principal investigator' && !m.data.left);
 ---
-<Base title={page.data.title} intro={site.tagline}>
+<Base title={page.data.title}>
   <section class="wrap band">
     <div class="cols">
       <div class="prose">

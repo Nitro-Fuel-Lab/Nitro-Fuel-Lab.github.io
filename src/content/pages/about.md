@@ -1,13 +1,16 @@
 ---
 title: About us
-sample: true
 ---
-This paragraph is a placeholder. Replace it with who the lab is, where it is based and when it started.
+Nitro Fuel Lab works on electrolysis: using electricity from the sun and wind to drive chemical reactions that today depend on fossil fuels, high temperature and high pressure.
+
+We study both sides of the electrolyser. At the cathode, we convert nitrate and nitrogen into ammonia, a fertiliser that can also store and carry renewable energy. At the anode, we oxidise alcohols that come from plastic and biomass waste into organic acids, the building blocks of products such as biodegradable plastics.
 
 ## What we aim for
 
-Use this section for the lab's mission: the problem it works on, how it approaches it, and who benefits.
+Making ammonia by electrolysis is still held back by three things: how fast it forms, how much energy it takes and how long the system lasts. We work on all three, from the atoms on the catalyst surface to the flow electrolyser.
 
-## Join us
+## How we work
 
-Say here whether the lab is looking for students or researchers, and how to apply.
+- **Design catalysts.** We make oxides, alloys, high-entropy alloys and single-atom catalysts, and learn which surface sites do the work.
+- **Understand reactions.** We ask what decides whether a reaction gives the product we want or an unwanted one, such as hydrogen or oxygen.
+- **Use magnetic fields.** We explore how a magnetic field can move ions, improve mass transport and change selectivity.

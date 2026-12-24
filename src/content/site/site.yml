@@ -1,8 +1,8 @@
 name: Nitro Fuel Lab
-tagline: "Sample tagline: one or two sentences on what the lab does and why it matters."
-description: Research group website of Nitro Fuel Lab.
+tagline: We use renewable electricity to turn nitrate and nitrogen into ammonia, and plastic and biomass waste into useful organic acids.
+description: Nitro Fuel Lab develops electrocatalysts and electrolysers that turn nitrate, nitrogen, plastic and biomass waste into green ammonia and organic acids.
 affiliation: Sample department, sample university
 address: Sample street address, city, country
-# Turn off when the sample content has been replaced. While it is on, the site
+# Turn off when the sample content and the contact details have been replaced. While it is on, the site
 # shows a "Preview" bar and asks search engines not to list it.
 preview: true

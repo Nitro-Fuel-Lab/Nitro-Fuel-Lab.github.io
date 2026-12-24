@@ -1,8 +1,9 @@
 ---
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Feed from '../components/Feed.astro';
-import Molecules from '../components/Molecules.astro';
 import Paper from '../components/Paper.astro';
+import Scene from '../components/Scene.astro';
 import Tags from '../components/Tags.astro';
 import { getFeed, getPapers, getSite, getTopics } from '../lib/data';
 
@@ -13,12 +14,12 @@ const featured = (await getPapers()).filter((p) => p.data.featured).slice(0, 4);
 ---
 <Base>
   <section class="hero">
+    <Scene />
     <div class="text">
       <h1>{site.name}</h1>
       <p>{site.tagline}</p>
       <div class="go"><a class="main" href="/research/">See our research</a><a href="/publications/">Publications</a></div>
     </div>
-    <div class="art"><Molecules /></div>
   </section>
   <section class="wrap band">
     <div>
@@ -32,6 +33,7 @@ const featured = (await getPapers()).filter((p) => p.data.featured).slice(0, 4);
       <ul>
         {topics.map((t) => (
           <li>
+            {t.data.image && <Image src={t.data.image} alt="" width={640} />}
             <h3><a href={`/research/#${t.id}`}>{t.data.title}</a></h3>
             <p>{t.data.summary}</p>
             <Tags sample={t.data.sample} />
@@ -50,24 +52,23 @@ const featured = (await getPapers()).filter((p) => p.data.featured).slice(0, 4);
   )}
 </Base>
 <style>
-  .hero { background: var(--blue); color: #fff; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); min-height: min(600px, 74vh); overflow: hidden; }
-  .text { align-self: center; padding: 48px 24px 48px max(var(--gutter), calc((100vw - 1160px) / 2)); }
+  .hero { position: relative; background: #1a2abf; color: #fff; min-height: min(760px, 52.8vw); display: grid; overflow: hidden; }
+  .text { position: relative; padding: clamp(44px, 6.5vw, 100px) 24px 210px max(var(--gutter), calc((100vw - 1160px) / 2)); }
   h1 { font-size: clamp(2.8rem, 6.4vw, 5rem); line-height: 1; }
-  .text p { font-size: clamp(1.1rem, 1.7vw, 1.35rem); line-height: 1.5; margin-top: 22px; max-width: 34ch; }
+  .text p { font-size: clamp(1.1rem, 1.7vw, 1.35rem); line-height: 1.5; margin-top: 22px; max-width: 31ch; }
   .go { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; margin-top: 30px; }
   .go a { color: #fff; font-weight: 600; padding-block: 11px; }
   .go .main { background: #fff; color: #1b2cb4; padding-inline: 22px; border-radius: 8px; text-decoration: none; }
   .go .main:hover { background: #e8eaff; }
-  .art { position: relative; }
-  .art > :global(svg) { position: absolute; inset: 0; }
-  @media (max-width: 760px) {
-    .hero { grid-template-columns: minmax(0, 1fr); min-height: 0; }
-    .text { padding: 40px var(--gutter) 12px; }
-    .art { height: 260px; }
+  @media (max-width: 900px) {
+    .hero { min-height: 0; }
+    .text { grid-row: 1; padding: 40px var(--gutter) 20px; }
+    .text p { max-width: 46ch; }
   }
   .topics { background: var(--deep); color: #dfe2ff; padding-block: clamp(44px, 6vw, 84px); }
   .topics h2, .topics h3 a { color: #fff; }
-  .topics ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 36px 44px; margin-top: 30px; }
-  .topics h3 { font-size: 1.35rem; }
+  .topics ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 36px 28px; margin-top: 30px; }
+  .topics img { border-radius: 10px; margin-bottom: 18px; }
+  .topics h3 { font-size: 1.2rem; }
   .topics p { margin-block: 10px 12px; }
 </style>

@@ -46,7 +46,7 @@ const here = (href: string) => (Astro.url.pathname.startsWith(href) ? 'page' : u
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
-    {site.preview && <p class="preview">Preview: this site currently shows sample content, not real lab information.</p>}
+    {site.preview && <p class="preview">Preview: entries marked “Sample” and the contact details are placeholders.</p>}
     <header class="wrap">
       <div class="bar">
         <a class="brand" href="/">

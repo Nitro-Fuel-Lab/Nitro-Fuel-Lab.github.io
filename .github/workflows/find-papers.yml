@@ -33,7 +33,7 @@ jobs:
       - run: node scripts/find-papers.mjs > found.md
       - name: Update the list in Issues
         run: |
-          number=$(gh issue list --state open --author "app/github-actions" --json number,title --jq "[.[] | select(.title == env.TITLE)][0].number // empty")
+          number=$(gh api "repos/$GITHUB_REPOSITORY/issues?state=open&per_page=100" --jq '[.[] | select(.title == env.TITLE and .user.login == "github-actions[bot]")][0].number // empty')
           if [ -s found.md ]; then
             if [ -n "$number" ]; then gh issue edit "$number" --body-file found.md
             else gh issue create --title "$TITLE" --body-file found.md; fi

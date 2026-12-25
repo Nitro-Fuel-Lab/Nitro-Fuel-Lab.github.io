@@ -1,0 +1,34 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Tags from '../components/Tags.astro';
+import { getCollaborations } from '../lib/data';
+const partners = await getCollaborations();
+---
+<Base title="Collaborations" intro="Groups and organisations we work with.">
+  <section class="wrap band">
+    <div>
+      {partners.length === 0 && <p class="empty">Nothing here yet.</p>}
+      <ul class="rows">
+        {partners.map(({ id, data }) => (
+          <li id={id}>
+            <div>{data.logo && <Image src={data.logo} alt={`${data.name} logo`} width={200} />}
+              <h2>{data.name}</h2><p class="soft">{data.country}, since {data.date.getUTCFullYear()}</p>
+            </div>
+            <div class="stack">
+              <p>{data.description}</p>
+              {data.link && <p><a href={data.link}>Visit website</a></p>}
+              <Tags sample={data.sample} />
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</Base>
+<style>
+  li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 12px 48px; }
+  h2 { font-size: 1.4rem; }
+  img { max-width: 160px; margin-bottom: 14px; }
+  @media (max-width: 760px) { li { grid-template-columns: minmax(0, 1fr); } }
+</style>

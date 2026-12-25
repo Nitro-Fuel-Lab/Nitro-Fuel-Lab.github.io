@@ -1,0 +1,30 @@
+---
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Tags from '../../components/Tags.astro';
+import { formatDate, getNews } from '../../lib/data';
+export async function getStaticPaths() {
+  return (await getNews()).map((item) => ({ params: { id: item.id }, props: { item } }));
+}
+const { data } = Astro.props.item;
+const { Content } = await render(Astro.props.item);
+const when = data.endDate ? `${formatDate(data.date)} to ${formatDate(data.endDate)}` : formatDate(data.date);
+---
+<Base title={data.title} intro={[when, data.location].filter(Boolean).join(' · ')}>
+  <section class="wrap band">
+    <div>
+      <div class="prose">
+        <p class="tags"><Tags kind={data.kind} end={data.kind === 'Event' ? (data.endDate ?? data.date) : undefined} sample={data.sample} /></p>
+        {data.image && <Image src={data.image} alt={data.imageAlt ?? ''} width={1000} />}
+        <Content />
+        {data.link && <p><a href={data.link}>More information</a></p>}
+        <p><a href="/news/">All news and events</a></p>
+      </div>
+    </div>
+  </section>
+</Base>
+<style>
+  .tags { display: flex; gap: 6px; }
+  img { border-radius: 12px; }
+</style>

@@ -1,0 +1,45 @@
+---
+import { Image } from 'astro:assets';
+import { getEntry, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Portrait from '../components/Portrait.astro';
+import Tags from '../components/Tags.astro';
+import { getMembers, getSite } from '../lib/data';
+const site = await getSite();
+const page = await getEntry('pages', 'about');
+if (!page) throw new Error('src/content/pages/about.md is missing');
+const { Content } = await render(page);
+const lead = (await getMembers()).find((m) => m.data.role === 'Principal investigator' && !m.data.left);
+---
+<Base title={page.data.title}>
+  <section class="wrap band">
+    <div class="cols">
+      <div class="prose">
+        {page.data.photo && <Image src={page.data.photo} alt={page.data.photoAlt ?? ''} width={1000} />}
+        <Tags sample={page.data.sample} />
+        <Content />
+      </div>
+      <aside class="stack">
+        {lead && (
+          <div class="lead">
+            <div class="pic"><Portrait member={lead.data} /></div>
+            <div><h3><a href={`/members/${lead.id}/`}>{lead.data.name}</a></h3><p class="soft">{lead.data.title ?? lead.data.role}</p></div>
+          </div>
+        )}
+        <h2>Contact</h2>
+        {site.contact && <p>{site.contact}</p>}
+        {site.affiliation && <p>{site.affiliation}</p>}
+        {site.address && <p>{site.address}</p>}
+        {site.email && <p><a href={`mailto:${site.email}`}>{site.email}</a></p>}
+      </aside>
+    </div>
+  </section>
+</Base>
+<style>
+  .cols { display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr); gap: 48px 72px; }
+  .lead { display: flex; gap: 16px; align-items: center; }
+  .pic { width: 96px; flex: none; }
+  .pic :global(span) { font-size: 1.6rem; }
+  aside h2 { font-size: 1.3rem; }
+  @media (max-width: 800px) { .cols { grid-template-columns: minmax(0, 1fr); } }
+</style>

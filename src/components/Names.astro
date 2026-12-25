@@ -1,0 +1,13 @@
+---
+import { findMember, getMembers } from '../lib/data';
+interface Props { names: string[] }
+const members = await getMembers();
+const people = Astro.props.names.map((name) => ({ name, member: findMember(name, members) }));
+---
+{people.map(({ name, member }, i) => (
+  <Fragment>{i > 0 && ', '}{member ? <a href={`/members/${member.id}/`}><strong>{name}</strong></a> : name}</Fragment>
+))}
+<style>
+  a { color: inherit; text-decoration-color: var(--line); }
+  strong { font-weight: 600; }
+</style>

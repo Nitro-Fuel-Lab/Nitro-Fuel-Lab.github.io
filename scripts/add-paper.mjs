@@ -1,5 +1,5 @@
 // Adds a paper from its DOI: npm run add-paper -- 10.1038/xxxx [--topics topic-one,topic-two] [--featured]
-import { existsSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { parseArgs } from 'node:util';
@@ -32,6 +32,7 @@ async function main() {
   const base = `${paper.date.slice(0, 4)}-${slug(paper.title).split('-').slice(0, 7).join('-')}`;
   let file = join(papersDir, `${base}.yml`);
   for (let n = 2; existsSync(file); n++) file = join(papersDir, `${base}-${n}.yml`);
+  mkdirSync(papersDir, { recursive: true });
   writeFileSync(file, stringify(paper, { lineWidth: 0 }));
   console.log(`Added ${file}\n  ${paper.title}\n  ${paper.authors.join(', ')}\n  ${paper.journal}, ${paper.date}`);
 }

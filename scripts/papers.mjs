@@ -51,8 +51,10 @@ export function fromCrossref(work, { topics = [], featured = false } = {}) {
   const authors = (work.author ?? [])
     .map((a) => cleanText(a.name ?? [a.given, a.family].filter(Boolean).join(' ')))
     .filter(Boolean);
-  const [y, m = 1, d = 1] =
-    [work['published-online'], work['published-print'], work.published, work.issued].map((x) => x?.['date-parts']?.[0]).find((p) => p?.[0]) ?? [];
+  const given = [work['published-online'], work['published-print'], work.published, work.issued].map((x) => x?.['date-parts']?.[0]).filter((p) => p?.[0]);
+  // Some journals register only a year. The day the DOI was registered then says when in that year it came out.
+  const registered = work.created?.['date-parts']?.[0];
+  const [y, m = 1, d = 1] = given.find((p) => p.length > 1) ?? (registered && registered[0] === given[0]?.[0] ? registered : (given[0] ?? []));
   const journal = cleanText(work['container-title']?.[0] ?? work.institution?.[0]?.name ?? work.publisher ?? '');
   const missing = Object.entries({ title, authors: authors.length, journal, date: y }).filter(([, v]) => !v).map(([k]) => k);
   if (missing.length) throw new Error(`Crossref has no ${missing.join(', ')} for this DOI. Add the paper with the form instead.`);

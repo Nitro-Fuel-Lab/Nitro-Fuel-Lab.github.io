@@ -35,6 +35,12 @@ test('a Crossref record becomes a publication', () => {
   assert.throws(() => fromCrossref({ ...work, author: [] }), /no authors/);
 });
 
+test('a year without a month is completed from the DOI registration, only in the same year', () => {
+  const yearOnly = { ...work, published: { 'date-parts': [[2026]] } };
+  assert.equal(fromCrossref({ ...yearOnly, created: { 'date-parts': [[2026, 7, 4]] } }).date, '2026-07-04');
+  assert.equal(fromCrossref({ ...yearOnly, created: { 'date-parts': [[2025, 12, 30]] } }).date, '2026-01-01');
+});
+
 test('known, repeated and DOI-less papers are not suggested', () => {
   const found = newPapers(
     [{ doi: 'https://doi.org/10.1000/ABC', title: 'Known' }, { doi: 'https://doi.org/10.1000/new', title: 'New', publication_date: '2026-01-02', type: 'preprint' },

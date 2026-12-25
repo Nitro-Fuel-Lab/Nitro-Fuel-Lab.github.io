@@ -73,7 +73,7 @@ const research = defineCollection({
 
 const publications = defineCollection({
   loader: files('publications'),
-  schema: entry({
+  schema: ({ image }) => entry({
     title: z.string(),
     authors: z.array(z.string()).min(1),
     journal: z.string(),
@@ -84,6 +84,11 @@ const publications = defineCollection({
     link: z.url().optional(),
     topics: z.array(reference('research')).default([]),
     featured: z.boolean().default(false),
+    toc: image().optional(),
+    tocAlt: z.string().optional(),
+    tocCredit: z.string().optional(),
+  }).refine((paper) => !paper.toc || (paper.tocAlt && paper.tocCredit), {
+    message: 'A TOC graphic needs tocAlt (what it shows) and tocCredit (its licence, or the permission to use it)',
   }),
 });
 

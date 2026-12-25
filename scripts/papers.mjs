@@ -75,7 +75,7 @@ export function fromCrossref(work, { topics = [], featured = false } = {}) {
 export function newPapers(works, knownDois) {
   const seen = new Set([...knownDois].map((d) => d.toLowerCase()));
   return works.flatMap((work) => {
-    if (!work.doi) return [];
+    if (!work.doi || ['erratum', 'peer-review'].includes(work.type) || /^(correction|author response)\b/i.test(work.title ?? '')) return [];
     const doi = cleanDoi(work.doi);
     if (seen.has(doi)) return [];
     seen.add(doi);

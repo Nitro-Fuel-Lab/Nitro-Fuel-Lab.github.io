@@ -12,6 +12,7 @@ test('DOIs are accepted in every usual form', () => {
 test('chemical formulas stay readable and other markup goes', () => {
   assert.equal(cleanText('NH<sub>3</sub> from NO<sub>3</sub><sup>−</sup> on <i>Cu</i> &amp; Ni'), 'NH₃ from NO₃⁻ on Cu & Ni');
   assert.equal(cleanText('TiO<sub>x</sub>\n  films'), 'TiOx films');
+  assert.equal(cleanText('HfN <sub>2</sub> layers'), 'HfN₂ layers');
   assert.equal(cleanText('a &lt; b'), 'a < b');
 });
 

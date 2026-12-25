@@ -28,7 +28,7 @@ const entities = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' }
 export function cleanText(text) {
   return text
     .replace(/&(amp);(?=#?\w+;)/g, '&')
-    .replace(/<(sub|sup)>([^<]*)<\/\1>/gi, (_, tag, inner) => {
+    .replace(/\s*<(sub|sup)>([^<]*)<\/\1>/gi, (_, tag, inner) => {
       const map = scripts[tag.toLowerCase()];
       const chars = [...inner.trim().replace(/[−–]/g, '-')];
       return chars.every((c) => map[c]) ? chars.map((c) => map[c]).join('') : inner;

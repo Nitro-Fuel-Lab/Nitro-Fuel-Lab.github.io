@@ -56,6 +56,9 @@ content:
       - { name: link, label: Link (only if there is no DOI), type: string }
       - { name: topics, label: Research topics, type: reference, options: { collection: research, multiple: true, value: '{basename}', label: '{primary}', search: fields.title } }
       - { name: featured, label: Show on the home page, type: boolean, default: false }
+      - { name: toc, label: TOC graphic (only if its licence or the publisher allows it), type: image }
+      - { name: tocAlt, label: What the TOC graphic shows (required with a graphic), type: string }
+      - { name: tocCredit, label: 'Licence, such as CC BY 4.0, or permission note (required with a graphic)', type: string }
       - { name: sample, label: Sample content, type: boolean, default: false }
 
   - name: members

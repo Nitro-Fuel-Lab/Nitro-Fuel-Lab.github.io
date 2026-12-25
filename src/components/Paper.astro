@@ -1,5 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import { Image } from 'astro:assets';
 import Names from './Names.astro';
 import Tags from './Tags.astro';
 import { getTopics } from '../lib/data';
@@ -9,7 +10,11 @@ const { data } = paper;
 const topics = await getTopics();
 const href = data.doi ? `https://doi.org/${encodeURI(data.doi)}` : data.link;
 const where = [data.volume, data.pages].filter(Boolean).join(', ');
+const cc = data.tocCredit?.match(/^CC (BY(?:-NC)?(?:-ND|-SA)?) (\d\.\d)$/);
+const licence = cc && `https://creativecommons.org/licenses/${cc[1].toLowerCase()}/${cc[2]}/`;
 ---
+<div class:list={['paper', { 'has-toc': data.toc }]}>
+<div>
 <h3>{href ? <a href={href}>{data.title}</a> : data.title}</h3>
 <p class="who"><Names names={data.authors} /></p>
 <p class="soft"><em>{data.journal}</em>{where && ` ${where}`} ({data.date.getUTCFullYear()}){data.doi && ` · DOI ${data.doi}`}</p>
@@ -17,7 +22,20 @@ const where = [data.volume, data.pages].filter(Boolean).join(', ');
   {topics.filter((t) => data.topics.some((x) => x.id === t.id)).map((t) => <a class="tag" href={`/research/#${t.id}`}>{t.data.title}</a>)}
   <Tags sample={data.sample} />
 </div>
+</div>
+{data.toc && (
+  <figure>
+    <Image src={data.toc} alt={data.tocAlt!} width={560} />
+    <figcaption>Graphic from the paper, {licence ? <a href={licence}>{data.tocCredit}</a> : data.tocCredit}</figcaption>
+  </figure>
+)}
+</div>
 <style>
+  .has-toc { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 16px 32px; align-items: start; }
+  figure { margin: 0; }
+  figure :global(img) { display: block; width: 100%; height: auto; box-sizing: border-box; padding: 8px; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+  figcaption { margin-top: 6px; font-size: .82rem; color: var(--soft); }
+  @media (max-width: 760px) { .has-toc { grid-template-columns: minmax(0, 1fr); } figure { max-width: 360px; } }
   h3 { line-height: 1.35; text-wrap: pretty; }
   p { overflow-wrap: anywhere; }
   .who { margin-top: 6px; }

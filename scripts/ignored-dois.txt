@@ -1,2 +1,10 @@
 # One DOI per line. find-papers.mjs never suggests these.
 10.1002/ange.2841666
+# Conference abstract and dataset, not listed on the site
+10.1149/ma2026-01371920mtgabs
+10.5281/zenodo.18795773
+# Correction and author response to papers already listed
+10.1039/d6ra90081j
+10.1039/d6ee03717h/v2/response1
+# Another person
+10.1093/ajrccm/aamag162.1872

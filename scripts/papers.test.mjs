@@ -44,7 +44,7 @@ test('a year without a month is completed from the DOI registration, only in the
 test('known, repeated and DOI-less papers are not suggested', () => {
   const found = newPapers(
     [{ doi: 'https://doi.org/10.1000/ABC', title: 'Known' }, { doi: 'https://doi.org/10.1000/new', title: 'New', publication_date: '2026-01-02', type: 'preprint' },
-     { doi: 'https://doi.org/10.1000/NEW', title: 'New again' }, { doi: null, title: 'No DOI' }],
+     { doi: 'https://doi.org/10.1000/NEW', title: 'New again' }, { doi: null, title: 'No DOI' }, { doi: 'https://doi.org/10.1000/fix', title: 'Correction: Known' }],
     ['10.1000/abc'],
   );
   assert.deepEqual(found, [{ doi: '10.1000/new', title: 'New', date: '2026-01-02', preprint: true }]);

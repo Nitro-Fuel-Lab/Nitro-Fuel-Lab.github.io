@@ -24,6 +24,7 @@ const site = defineCollection({
       name: z.string(),
       tagline: z.string(),
       description: z.string(),
+      contact: z.string().optional(),
       affiliation: z.string().optional(),
       address: z.string().optional(),
       email: z.email().optional(),

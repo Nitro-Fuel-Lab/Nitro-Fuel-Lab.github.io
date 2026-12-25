@@ -168,6 +168,7 @@ content:
       - { name: name, label: Lab name, type: string, required: true }
       - { name: tagline, label: Introduction on the home page, type: text, required: true }
       - { name: description, label: Description for Google, type: text, required: true }
+      - { name: contact, label: Contact person, type: string }
       - { name: affiliation, label: Department and university, type: string }
       - { name: address, label: Address, type: string }
       - { name: email, label: Contact email (public), type: string }

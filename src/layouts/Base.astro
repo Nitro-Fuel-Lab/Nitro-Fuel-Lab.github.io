@@ -46,7 +46,7 @@ const here = (href: string) => (Astro.url.pathname.startsWith(href) ? 'page' : u
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
-    {site.preview && <p class="preview">Preview: entries marked “Sample” and the contact details are placeholders.</p>}
+    {site.preview && <p class="preview">Preview: entries marked “Sample” are placeholders.</p>}
     <header class="wrap">
       <div class="bar">
         <a class="brand" href="/">
@@ -79,6 +79,7 @@ const here = (href: string) => (Astro.url.pathname.startsWith(href) ? 'page' : u
       <div class="foot">
         <div>
           <strong>{site.name}</strong>
+          {site.contact && <p>{site.contact}</p>}
           {site.affiliation && <p>{site.affiliation}</p>}
           {site.address && <p>{site.address}</p>}
           {site.email && <p><a href={`mailto:${site.email}`}>{site.email}</a></p>}

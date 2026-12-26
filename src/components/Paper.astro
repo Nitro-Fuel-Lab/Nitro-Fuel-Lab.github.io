@@ -26,7 +26,7 @@ const licence = cc && `https://creativecommons.org/licenses/${cc[1].toLowerCase(
 {data.toc && (
   <figure>
     <Image src={data.toc} alt={data.tocAlt!} width={560} />
-    <figcaption>Graphic from the paper, {licence ? <a href={licence}>{data.tocCredit}</a> : data.tocCredit}</figcaption>
+    <figcaption>{licence ? <>Graphic from the paper, <a href={licence}>{data.tocCredit}</a></> : <a href={href}>{data.tocCredit}</a>}</figcaption>
   </figure>
 )}
 </div>

@@ -13,7 +13,8 @@ const where = [data.volume, data.pages].filter(Boolean).join(', ');
 const cc = data.tocCredit?.match(/^CC (BY(?:-NC)?(?:-ND|-SA)?) (\d\.\d)$/);
 const licence = cc && `https://creativecommons.org/licenses/${cc[1].toLowerCase()}/${cc[2]}/`;
 ---
-<div class:list={['paper', { 'has-toc': data.toc }]}>
+<div class="room">
+<div class:list={{ 'has-toc': data.toc }}>
 <div>
 <h3>{href ? <a href={href}>{data.title}</a> : data.title}</h3>
 <p class="who"><Names names={data.authors} /></p>
@@ -30,12 +31,15 @@ const licence = cc && `https://creativecommons.org/licenses/${cc[1].toLowerCase(
   </figure>
 )}
 </div>
+</div>
 <style>
   .has-toc { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 16px 32px; align-items: start; }
   figure { margin: 0; }
   figure :global(img) { display: block; width: 100%; height: auto; box-sizing: border-box; padding: 8px; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
   figcaption { margin-top: 6px; font-size: .82rem; color: var(--soft); }
-  @media (max-width: 760px) { .has-toc { grid-template-columns: minmax(0, 1fr); } figure { max-width: 360px; } }
+  /* The Research page shows papers in a narrow column, so the layout follows the space and not the screen. */
+  .room { container-type: inline-size; }
+  @container (max-width: 660px) { .has-toc { grid-template-columns: minmax(0, 1fr); } figure { max-width: 360px; } }
   h3 { line-height: 1.35; text-wrap: pretty; }
   p { overflow-wrap: anywhere; }
   .who { margin-top: 6px; }

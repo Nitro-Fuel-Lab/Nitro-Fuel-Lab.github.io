@@ -109,26 +109,13 @@ const news = defineCollection({
   schema: ({ image }) =>
     entry({
       title: z.string(),
-      kind: z.enum(['News', 'Event']).default('News'),
+      kind: z.enum(['News', 'Event', 'Collaboration']).default('News'),
       date: z.coerce.date(),
       endDate: z.coerce.date().optional(),
       location: z.string().optional(),
       link: z.url().optional(),
       image: image().optional(),
       imageAlt: z.string().optional(),
-    }),
-});
-
-const collaborations = defineCollection({
-  loader: files('collaborations'),
-  schema: ({ image }) =>
-    entry({
-      name: z.string(),
-      country: z.string(),
-      description: z.string(),
-      date: z.coerce.date(),
-      logo: image().optional(),
-      link: z.url().optional(),
     }),
 });
 
@@ -144,4 +131,4 @@ const photos = defineCollection({
     }),
 });
 
-export const collections = { site, pages, members, research, publications, awards, news, collaborations, photos };
+export const collections = { site, pages, members, research, publications, awards, news, photos };

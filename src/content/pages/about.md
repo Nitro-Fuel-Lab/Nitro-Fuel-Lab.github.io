@@ -1,13 +1,13 @@
 ---
 title: About us
 ---
-Nitro Fuel Lab works on electrolysis: using electricity from the sun and wind to drive chemical reactions that today depend on fossil fuels, high temperature and high pressure.
-
-We study both sides of the electrolyser. At the cathode, we convert nitrate and nitrogen into ammonia, a fertiliser that can also store and carry renewable energy. At the anode, we oxidise alcohols that come from plastic and biomass waste into organic acids, the building blocks of products such as biodegradable plastics.
+Nitro Fuel Lab develops new catalyst materials and uses them to electrify the production of green chemicals. Our goal is to help solve two connected problems: how to supply energy sustainably, and how to protect the environment.
 
 ## What we aim for
 
-Making ammonia by electrolysis is still held back by three things: how fast it forms, how much energy it takes and how long the system lasts. We work on all three, from the atoms on the catalyst surface to the flow electrolyser.
+- **New catalyst materials.** We design and make catalysts that are active, selective and stable.
+- **Green chemicals from electricity.** We replace processes that depend on fossil fuels with electrolysis driven by sun and wind. Ammonia is a key target: it feeds crops and can store and carry renewable energy.
+- **Waste as a resource.** We turn nitrate into ammonia, and alcohols from plastic and biomass waste into organic acids.
 
 ## How we work
 

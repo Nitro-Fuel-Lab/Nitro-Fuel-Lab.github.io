@@ -31,7 +31,6 @@ export async function getPapers() {
 
 export const getAwards = async () => (await getCollection('awards')).sort(newestFirst);
 export const getNews = async () => (await getCollection('news')).sort(newestFirst);
-export const getCollaborations = async () => (await getCollection('collaborations')).sort(newestFirst);
 export const getAlbums = async () => (await getCollection('photos')).sort(newestFirst);
 
 const plain = (name: string) =>
@@ -67,9 +66,9 @@ export interface FeedItem {
   sample: boolean;
 }
 
-/** News, events, papers, awards and partners in one list, so each is entered only once. */
+/** News, events, collaborations, papers and awards in one list, so each is entered only once. */
 export async function getFeed(): Promise<FeedItem[]> {
-  const [news, papers, awards, partners] = await Promise.all([getNews(), getPapers(), getAwards(), getCollaborations()]);
+  const [news, papers, awards] = await Promise.all([getNews(), getPapers(), getAwards()]);
   const items: FeedItem[] = [
     ...news.map(({ id, data }) => ({
       kind: data.kind, title: data.title, href: `/news/${id}/`, date: data.date,
@@ -83,10 +82,6 @@ export async function getFeed(): Promise<FeedItem[]> {
     ...awards.map(({ id, data }) => ({
       kind: 'Award', title: data.title, href: `/awards/#${id}`, date: data.date,
       detail: data.recipients.join(', ') || data.organization, sample: data.sample,
-    })),
-    ...partners.map(({ id, data }) => ({
-      kind: 'Collaboration', title: data.name, href: `/collaborations/#${id}`, date: data.date,
-      detail: data.country, sample: data.sample,
     })),
   ];
   return items.sort((a, b) => b.date.valueOf() - a.date.valueOf());

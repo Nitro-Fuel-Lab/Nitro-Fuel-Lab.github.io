@@ -52,14 +52,15 @@ const featured = (await getPapers()).filter((p) => p.data.featured).slice(0, 4);
   )}
 </Base>
 <style>
-  .hero { position: relative; background: #1a2abf; color: #fff; min-height: min(760px, 52.8vw); display: grid; overflow: hidden; }
-  .text { position: relative; padding: clamp(44px, 6.5vw, 100px) 24px 210px max(var(--gutter), calc((100vw - 1160px) / 2)); }
+  .hero { position: relative; background: #a8d8f8; color: var(--deep); min-height: min(760px, 52.8vw); display: grid; overflow: hidden; }
+  .text { position: relative; pointer-events: none; padding: clamp(44px, 6.5vw, 100px) 24px 210px max(var(--gutter), calc((100vw - 1160px) / 2)); }
   h1 { font-size: clamp(2.8rem, 6.4vw, 5rem); line-height: 1; }
-  .text p { font-size: clamp(1.1rem, 1.7vw, 1.35rem); line-height: 1.5; margin-top: 22px; max-width: 31ch; }
+  .text p { font-size: clamp(1.1rem, 1.7vw, 1.35rem); line-height: 1.5; margin-top: 22px; max-width: 32ch; }
+  .text > * { pointer-events: auto; }
   .go { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; margin-top: 30px; }
-  .go a { color: #fff; font-weight: 600; padding-block: 11px; }
-  .go .main { background: #fff; color: #1b2cb4; padding-inline: 22px; border-radius: 8px; text-decoration: none; }
-  .go .main:hover { background: #e8eaff; }
+  .go a { color: var(--deep); font-weight: 600; padding-block: 11px; }
+  .go .main { background: var(--blue); color: #fff; padding-inline: 22px; border-radius: 8px; text-decoration: none; }
+  .go .main:hover { background: #1b2cb4; }
   @media (max-width: 900px) {
     .hero { min-height: 0; }
     .text { grid-row: 1; padding: 40px var(--gutter) 20px; }

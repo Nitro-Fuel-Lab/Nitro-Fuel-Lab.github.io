@@ -6,7 +6,7 @@ import Tags from '../components/Tags.astro';
 import { getPapers, getTopics } from '../lib/data';
 const topics = await getTopics();
 const papers = await getPapers();
-const related = (id: string) => papers.filter((p) => p.data.topics.some((t) => t.id === id)).slice(0, 3);
+const related = (id: string) => papers.filter((p) => p.data.topics.some((t) => t.id === id));
 ---
 <Base title="Research" intro="The questions we work on and the papers that came out of them.">
   <section class="wrap band">
@@ -21,11 +21,13 @@ const related = (id: string) => papers.filter((p) => p.data.topics.some((t) => t
           </div>
           <div class="stack">
             {data.image && <Image src={data.image} alt={data.imageAlt ?? ''} width={720} />}
-            {related(id).length > 0 && (
+          </div>
+          {related(id).length > 0 && (
+            <div class="papers stack">
               <h3>Related papers</h3>
               <ul class="rows">{related(id).map((paper) => <li><Paper paper={paper} /></li>)}</ul>
-            )}
-          </div>
+            </div>
+          )}
         </article>
       ))}
     </div>
@@ -34,6 +36,7 @@ const related = (id: string) => papers.filter((p) => p.data.topics.some((t) => t
 <style>
   article { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 64px; }
   article + article { margin-top: 56px; border-top: 2px solid var(--ink); padding-top: 40px; }
+  .papers { grid-column: 1 / -1; }
   .sum { font-size: 1.15rem; }
   img { border-radius: 12px; }
   @media (max-width: 800px) { article { grid-template-columns: minmax(0, 1fr); } }

@@ -84,11 +84,15 @@ const publications = defineCollection({
     link: z.url().optional(),
     topics: z.array(reference('research')).default([]),
     featured: z.boolean().default(false),
+    // Work from another project. Listed at the end of Publications, not under our own research topics.
+    collaborative: z.boolean().default(false),
     toc: image().optional(),
     tocAlt: z.string().optional(),
     tocCredit: z.string().optional(),
   }).refine((paper) => !paper.toc || (paper.tocAlt && paper.tocCredit), {
     message: 'A TOC graphic needs tocAlt (what it shows) and tocCredit (its licence, or the permission to use it)',
+  }).refine((paper) => !paper.collaborative || (!paper.topics.length && !paper.featured), {
+    message: 'A collaborative paper has no topics and is not featured: it is listed only under Collaborative work',
   }),
 });
 

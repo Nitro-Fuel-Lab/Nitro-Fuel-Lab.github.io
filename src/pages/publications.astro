@@ -4,7 +4,12 @@ import Paper from '../components/Paper.astro';
 import { getPapers, getTopics } from '../lib/data';
 const papers = await getPapers();
 const topics = (await getTopics()).filter((t) => papers.some((p) => p.data.topics.some((x) => x.id === t.id)));
-const years = [...new Set(papers.map((p) => p.data.date.getUTCFullYear()))];
+const own = papers.filter((p) => !p.data.collaborative);
+const groups = [...new Set(own.map((p) => p.data.date.getUTCFullYear()))].map((year) => ({
+  title: String(year), note: '', items: own.filter((p) => p.data.date.getUTCFullYear() === year),
+}));
+const joint = papers.filter((p) => p.data.collaborative);
+if (joint.length) groups.push({ title: 'Collaborative work', note: 'Papers from joint projects with other groups.', items: joint });
 ---
 <Base title="Publications" intro="Lab members are shown in bold.">
   <section class="wrap band">
@@ -16,11 +21,11 @@ const years = [...new Set(papers.map((p) => p.data.date.getUTCFullYear()))];
           {topics.map((t) => <button type="button" data-topic={t.id} aria-pressed="false">{t.data.title}</button>)}
         </div>
       )}
-      {years.map((year) => (
-        <section class="year">
-          <h2>{year}</h2>
+      {groups.map(({ title, note, items }) => (
+        <section class:list={['year', { joint: note }]}>
+          <div class="when"><h2>{title}</h2>{note && <p class="soft small">{note}</p>}</div>
           <ul class="rows">
-            {papers.filter((p) => p.data.date.getUTCFullYear() === year).map((paper) => (
+            {items.map((paper) => (
               <li id={paper.id} data-topics={paper.data.topics.map((t) => t.id).join(' ')}><Paper paper={paper} /></li>
             ))}
           </ul>
@@ -55,6 +60,8 @@ const years = [...new Set(papers.map((p) => p.data.date.getUTCFullYear()))];
   .year { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 12px 32px; }
   .year[hidden] { display: none; }
   .year + .year { margin-top: 44px; }
-  .year h2 { padding-top: 16px; }
+  .when { padding-top: 16px; }
+  .when p { margin-top: 6px; }
+  .joint { grid-template-columns: minmax(0, 1fr); }
   @media (max-width: 760px) { .year { grid-template-columns: minmax(0, 1fr); } }
 </style>

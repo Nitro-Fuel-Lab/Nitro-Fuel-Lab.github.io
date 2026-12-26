@@ -63,6 +63,8 @@ export interface FeedItem {
   /** Journals often give only a month, so papers show no day. */
   monthOnly?: boolean;
   detail?: string;
+  /** Work from another project: shown in News, not on the home page. */
+  collaborative?: boolean;
   sample: boolean;
 }
 
@@ -77,7 +79,7 @@ export async function getFeed(): Promise<FeedItem[]> {
     })),
     ...papers.map(({ id, data }) => ({
       kind: 'Paper', title: data.title, href: `/publications/#${id}`, date: data.date, monthOnly: true,
-      detail: data.journal, sample: data.sample,
+      detail: data.journal, collaborative: data.collaborative, sample: data.sample,
     })),
     ...awards.map(({ id, data }) => ({
       kind: 'Award', title: data.title, href: `/awards/#${id}`, date: data.date,

@@ -1,39 +1,42 @@
 ---
 // Home page picture: a society that runs on green ammonia and hydrogen. Sun and wind power an electrolyser.
-// Nitrogen, nitrate and water go in on the left and leave as ammonia and hydrogen for the farm, the ship and the city.
-// Plastic and biomass waste go in on the right and leave as organic acids.
+// Nitrogen, water and nitrate go in on the left and leave as ammonia and hydrogen for the farm, the ship and the city.
+// Plastic and biomass waste are first broken down to alcohols (pretreatment), which leave the anode as organic acids.
 // Drawn on 1440 x 760. On narrow screens the crop starts at x = 640 and the society strip moves below the electrolyser.
 const turbines = [
   { x: 868, y: 172, s: 0.8 },
   { x: 1010, y: 226, s: 0.55 },
-  { x: 1392, y: 196, s: 0.66 },
+  { x: 1212, y: 190, s: 0.62 },
 ];
 const panels = [1130, 1250, 1370];
 
-// Each molecule travels along `path`. `at` is how far into the trip it is when the page opens (0 to 1).
-interface Trip { mol: string; path: string; at: number; time: number; only?: 'wide' | 'narrow' }
-const air = 'M716 280C770 316 820 382 912 398';
-const waste = 'M668 446C740 424 820 462 912 474';
-const right = 'M1420 366C1330 348 1220 396 1072 408';
-const acids = 'M1072 536C1180 512 1290 548 1420 524';
-const out = 'M912 588C';
-const trips: Trip[] = [
-  { mol: 'n2', path: air, at: 0.2, time: 14 },
-  { mol: 'h2o', path: air, at: 0.65, time: 14 },
-  { mol: 'no3', path: waste, at: 0.42, time: 14 },
-  { mol: 'no3', path: waste, at: 0.92, time: 14 },
-  { mol: 'plastic', path: right, at: 0.18, time: 18 },
-  { mol: 'biomass', path: right, at: 0.52, time: 18 },
-  { mol: 'plastic', path: right, at: 0.85, time: 18 },
-  { mol: 'acid', path: acids, at: 0.25, time: 18 },
-  { mol: 'acid', path: acids, at: 0.72, time: 18 },
-  { mol: 'nh3', path: `${out}800 570 690 556 570 628`, at: 0.1, time: 20, only: 'wide' },
-  { mol: 'nh3', path: `${out}760 540 480 520 350 606`, at: 0.35, time: 20, only: 'wide' },
-  { mol: 'h2', path: `${out}700 524 260 500 120 576`, at: 0.6, time: 20, only: 'wide' },
-  { mol: 'h2', path: `${out}700 524 260 500 120 576`, at: 0.85, time: 20, only: 'wide' },
-  { mol: 'h2', path: `${out}780 610 740 700 810 790`, at: 0.15, time: 17, only: 'narrow' },
-  { mol: 'nh3', path: `${out}790 650 900 730 1040 826`, at: 0.48, time: 17, only: 'narrow' },
-  { mol: 'nh3', path: `${out}800 690 1060 710 1250 840`, at: 0.82, time: 17, only: 'narrow' },
+// Molecules run through pipes, all at the same speed and the same distance apart, so the picture stays calm.
+const speed = 36; // units per second
+const gap = 4; // seconds between two molecules in a pipe
+interface Lane { path: string; length: number; mol: string; slot: number; slots: number; only?: 'wide' | 'narrow' }
+const lane = (path: string, length: number, mols: string[]): Lane[] =>
+  mols.map((mol, slot) => ({ path, length, mol, slot, slots: mols.length }));
+// Products share one main pipe and take turns: farm, ship, city.
+const product = (only: 'wide' | 'narrow', start: string, before: number, ends: [string, number, number, number][]): Lane[] =>
+  [0, 1, 2, 3, 4, 5].map((slot) => {
+    const [mol, x, down, across] = ends[slot % 3]!;
+    return { path: `${start}H${x}V${down}`, length: before + across, mol, slot, slots: 6, only };
+  });
+const lanes: Lane[] = [
+  ...lane('M722 384H896', 174, ['n2', 'n2']),
+  ...lane('M722 436H896', 174, ['h2o', 'h2o']),
+  ...lane('M722 488H896', 174, ['no3', 'no3']),
+  ...lane('M1460 430H1300', 160, ['plastic', 'biomass']),
+  ...lane('M1230 430H1088', 142, ['alcohol', 'alcohol']),
+  ...lane('M1088 556H1470', 382, ['acid', 'acid', 'acid']),
+  ...product('wide', 'M896 556', 0, [['nh3', 535, 618, 423], ['nh3', 343, 604, 601], ['h2', 201, 572, 711]]),
+  ...product('narrow', 'M896 556H790V730', 280, [['nh3', 1225, 846, 551], ['nh3', 1033, 834, 347], ['h2', 891, 802, 173]]),
+];
+const pipes: { d: string; only?: 'wide' | 'narrow' }[] = [
+  { d: 'M714 384H890' }, { d: 'M714 436H890' }, { d: 'M714 488H890' },
+  { d: 'M1500 430H1300' }, { d: 'M1230 430H1094' }, { d: 'M1094 556H1500' },
+  { d: 'M890 556H201V574M343 556V606M535 556V622', only: 'wide' },
+  { d: 'M890 556H790V730H1225V850M891 730V804M1033 730V836', only: 'narrow' },
 ];
 const bubbles = [[932, 5, 0], [944, 7, 1.6], [936, 6, 3.1], [1024, 5, 0.8], [1036, 7, 2.3], [1028, 6, 3.8]];
 const city = [
@@ -41,7 +44,7 @@ const city = [
   { x: 120, w: 48, h: 66, c: '#f3f6ff' }, { x: 164, w: 34, h: 100, c: '#a9bbf2' },
 ];
 const label =
-  'A landscape powered by sun and wind. Nitrogen, nitrate and water flow into an electrolyser and leave as ammonia and hydrogen for farms, ships and a city. Plastic and biomass waste flow in on the other side and leave as organic acids.';
+  'A landscape powered by sun and wind. Nitrogen, nitrate and water flow into an electrolyser and leave as ammonia and hydrogen for farms, ships and a city. Plastic and biomass waste are first broken down to alcohols, which flow in on the other side and leave as organic acids.';
 ---
 <div class="stage">
 <svg viewBox="0 0 1440 760" preserveAspectRatio="xMaxYMax meet" role="img" aria-label={label}>
@@ -58,20 +61,21 @@ const label =
     <radialGradient id="aH" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff" /><stop offset=".55" stop-color="#e9edfb" /><stop offset="1" stop-color="#8795c4" /></radialGradient>
     <radialGradient id="aC" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#9aa0b8" /><stop offset=".5" stop-color="#474d68" /><stop offset="1" stop-color="#1b1f35" /></radialGradient>
 
-    <g id="m-n2"><path d="M-14 -6H14M-14 0H14M-14 6H14" class="bond" stroke-width="3" /><circle cx="-16" r="14" fill="url(#aN)" /><circle cx="16" r="14" fill="url(#aN)" /><text y="38">N₂</text></g>
-    <g id="m-no3"><path d="M0 0V-22M0 0L-20 12M0 0L20 12" class="bond" /><circle cy="-22" r="11" fill="url(#aO)" /><circle cx="-20" cy="12" r="11" fill="url(#aO)" /><circle cx="20" cy="12" r="11" fill="url(#aO)" /><circle r="12" fill="url(#aN)" /><text y="48">NO₃⁻</text></g>
-    <g id="m-h2o"><path d="M0 0L-17 12M0 0L17 12" class="bond" /><circle cx="-17" cy="12" r="9" fill="url(#aH)" /><circle cx="17" cy="12" r="9" fill="url(#aH)" /><circle r="14" fill="url(#aO)" /><text y="44">H₂O</text></g>
-    <g id="m-nh3"><path d="M0 0L-20 12M0 0L20 12M0 0V22" class="bond" /><circle cx="-20" cy="12" r="9" fill="url(#aH)" /><circle cx="20" cy="12" r="9" fill="url(#aH)" /><circle r="16" fill="url(#aN)" /><circle cy="22" r="10" fill="url(#aH)" /><text y="-24" class="out">NH₃</text></g>
-    <g id="m-h2"><path d="M-10 0H10" class="bond" /><circle cx="-10" r="11" fill="url(#aH)" /><circle cx="10" r="11" fill="url(#aH)" /><text y="-20" class="out">H₂</text></g>
-    <g id="m-acid"><path d="M-28 -6L2 4M0 1L22 -20M4 7L26 -14M2 4L16 26M16 26L31 34" class="bond" stroke-width="4" /><circle cx="-28" cy="-6" r="12" fill="url(#aC)" /><circle cx="2" cy="4" r="12" fill="url(#aC)" /><circle cx="25" cy="-18" r="11" fill="url(#aO)" /><circle cx="16" cy="27" r="11" fill="url(#aO)" /><circle cx="32" cy="35" r="7" fill="url(#aH)" /><text y="66">Organic acid</text></g>
-    <g id="m-plastic"><path d="M-6 -30H6V-18Q17 -11 17 1V34Q17 41 10 41H-10Q-17 41 -17 34V1Q-17 -11 -6 -18z" fill="#cfeaff" stroke="#5c9fd6" stroke-width="2" /><path d="M-17 6H17V24H-17z" fill="#5aa9f0" /><rect x="-8" y="-39" width="16" height="10" rx="3" fill="#ff6a4d" /><text y="66">Plastic</text></g>
-    <g id="m-biomass"><path d="M-24 32C-32 -8 -4 -34 30 -32C34 4 12 36 -24 32z" fill="#57b947" /><path d="M-30 40C-15 16 4 -6 22 -24M-10 13L-12 -8M4 -4L21 0" fill="none" stroke="#1f6a2b" stroke-width="3" /><text y="66">Biomass</text></g>
+    <g id="m-n2"><path d="M-14 -6H14M-14 0H14M-14 6H14" class="bond" stroke-width="3" /><circle cx="-16" r="14" fill="url(#aN)" /><circle cx="16" r="14" fill="url(#aN)" /></g>
+    <g id="m-no3"><path d="M0 0V-22M0 0L-20 12M0 0L20 12" class="bond" /><circle cy="-22" r="11" fill="url(#aO)" /><circle cx="-20" cy="12" r="11" fill="url(#aO)" /><circle cx="20" cy="12" r="11" fill="url(#aO)" /><circle r="12" fill="url(#aN)" /></g>
+    <g id="m-h2o"><path d="M0 0L-17 12M0 0L17 12" class="bond" /><circle cx="-17" cy="12" r="9" fill="url(#aH)" /><circle cx="17" cy="12" r="9" fill="url(#aH)" /><circle r="14" fill="url(#aO)" /></g>
+    <g id="m-nh3"><path d="M0 0L-20 12M0 0L20 12M0 0V22" class="bond" /><circle cx="-20" cy="12" r="9" fill="url(#aH)" /><circle cx="20" cy="12" r="9" fill="url(#aH)" /><circle r="16" fill="url(#aN)" /><circle cy="22" r="10" fill="url(#aH)" /></g>
+    <g id="m-h2"><path d="M-10 0H10" class="bond" /><circle cx="-10" r="11" fill="url(#aH)" /><circle cx="10" r="11" fill="url(#aH)" /></g>
+    <g id="m-acid"><path d="M-28 -6L2 4M0 1L22 -20M4 7L26 -14M2 4L16 26M16 26L31 34" class="bond" stroke-width="4" /><circle cx="-28" cy="-6" r="12" fill="url(#aC)" /><circle cx="2" cy="4" r="12" fill="url(#aC)" /><circle cx="25" cy="-18" r="11" fill="url(#aO)" /><circle cx="16" cy="27" r="11" fill="url(#aO)" /><circle cx="32" cy="35" r="7" fill="url(#aH)" /></g>
+    <g id="m-plastic"><path d="M-6 -30H6V-18Q17 -11 17 1V34Q17 41 10 41H-10Q-17 41 -17 34V1Q-17 -11 -6 -18z" fill="#cfeaff" stroke="#5c9fd6" stroke-width="2" /><path d="M-17 6H17V24H-17z" fill="#5aa9f0" /><rect x="-8" y="-39" width="16" height="10" rx="3" fill="#ff6a4d" /></g>
+    <g id="m-biomass"><path d="M-24 32C-32 -8 -4 -34 30 -32C34 4 12 36 -24 32z" fill="#57b947" /><path d="M-30 40C-15 16 4 -6 22 -24M-10 13L-12 -8M4 -4L21 0" fill="none" stroke="#1f6a2b" stroke-width="3" /></g>
+    <g id="m-alcohol"><path d="M-33 8L-12 -7L12 7L33 -8" class="bond" /><circle cx="-33" cy="8" r="10" fill="url(#aO)" /><circle cx="33" cy="-8" r="10" fill="url(#aO)" /><circle cx="-12" cy="-7" r="12" fill="url(#aC)" /><circle cx="12" cy="7" r="12" fill="url(#aC)" /></g>
   </defs>
 
   <rect x="-3000" width="6000" height="760" fill="url(#sky)" />
-  <circle cx="1216" cy="104" r="104" fill="#fff3b8" opacity=".35" /><circle cx="1216" cy="104" r="78" fill="#fff0a3" opacity=".55" /><circle cx="1216" cy="104" r="54" fill="url(#sun)" />
+  <circle cx="1112" cy="104" r="104" fill="#fff3b8" opacity=".35" /><circle cx="1112" cy="104" r="78" fill="#fff0a3" opacity=".55" /><circle cx="1112" cy="104" r="54" fill="url(#sun)" />
   <g fill="#fff" opacity=".85">
-    <path class="cloud" d="M1296 196a18 18 0 0 1 6-35a28 28 0 0 1 52-8a22 22 0 0 1 30 43z" />
+    <path class="cloud" d="M1290 116a18 18 0 0 1 6-35a28 28 0 0 1 52-8a22 22 0 0 1 30 43z" />
     <path class="cloud late" d="M690 226a14 14 0 0 1 5-27a22 22 0 0 1 40-6a17 17 0 0 1 24 33z" />
   </g>
   <path d="M-3000 610H-700Q-200 520 160 580T760 540T1240 530T3000 560V1100H-3000z" fill="#b5e3cf" />
@@ -95,6 +99,22 @@ const label =
   {['M930 322H892Q866 322 866 348V676Q866 700 890 700H1150', 'M1054 322H1088Q1112 322 1112 348V660Q1112 680 1136 680'].map((d) => (
     <g fill="none"><path d={d} stroke="#22306f" stroke-width="7" stroke-linecap="round" /><path d={d} class="power" /></g>
   ))}
+  <path d="M1236 496V640M1294 496V640" stroke="#7b86b8" stroke-width="8" />
+  {pipes.map(({ d, only }) => (
+    <g class={only} fill="none" stroke-linejoin="round"><path d={d} stroke="#8fa0c4" stroke-width="38" /><path d={d} stroke="#eef7fd" stroke-width="33" /></g>
+  ))}
+  {lanes.map(({ path, length, mol, slot, slots, only }) => {
+    const cycle = slots * gap;
+    const end = length / speed / cycle; // the part of the cycle spent travelling; the rest is hidden
+    const time = { dur: `${cycle}s`, begin: `${-slot * gap - 2}s`, repeatCount: 'indefinite' };
+    return (
+      <g class={only} opacity="0">
+        <animateMotion path={path} calcMode="linear" keyPoints="0;1;1" keyTimes={`0;${end.toFixed(4)};1`} {...time} />
+        <animate attributeName="opacity" values="0;1;1;0;0" keyTimes={[0, 0.4 / cycle, end - 0.4 / cycle, end, 1].map((n) => +n.toFixed(4)).join(';')} {...time} />
+        <use href={`#m-${mol}`} transform="scale(.62)" />
+      </g>
+    );
+  })}
   <path d="M922 646V626M1062 646V626" stroke="#22306f" stroke-width="12" />
   <rect x="922" y="308" width="14" height="60" rx="4" fill="#7b86b8" /><rect x="1048" y="308" width="14" height="60" rx="4" fill="#7b86b8" />
   <rect x="884" y="358" width="216" height="272" rx="12" fill="url(#steel)" stroke="#8fa0c4" stroke-width="2" />
@@ -104,6 +124,19 @@ const label =
   {bubbles.map(([x, r, wait]) => <circle class="bubble" style={`animation-delay:-${wait}s`} cx={x! + 12} cy="592" r={r} fill="#fff" />)}
   {[370, 618].map((y) => [896, 1088].map((x) => <circle cx={x} cy={y} r="5" fill="#7b86b8" />))}
   <text x="929" y="298" class="pole">−</text><text x="1055" y="298" class="pole">+</text>
+
+  <g>
+    <rect x="1214" y="366" width="102" height="132" rx="26" fill="url(#steel)" stroke="#8fa0c4" stroke-width="2" /><rect x="1230" y="392" width="70" height="88" rx="14" fill="#d8f0c8" />
+    <path d="M1230 424Q1247 416 1265 424T1300 424V466Q1300 480 1286 480H1244Q1230 480 1230 466z" fill="#8ccb6a" />
+    <path d="M1265 352V456" stroke="#5266ad" stroke-width="5" /><path class="stir" d="M1247 456H1283" stroke="#5266ad" stroke-width="9" stroke-linecap="round" /><rect x="1251" y="344" width="28" height="22" rx="5" fill="#5266ad" />
+    <text x="1265" y="332">Pretreatment</text>
+  </g>
+  <g class="start"><text x="700" y="391">N₂</text><text x="700" y="443">H₂O</text><text x="700" y="495">NO₃⁻</text></g>
+  <text x="1160" y="399">Alcohols</text><text x="1384" y="376">Plastic,</text><text x="1384" y="400">biomass</text><text x="1290" y="606">Organic acids</text>
+  <g class="made">
+    <g class="wide"><text x="790" y="606">NH₃ + H₂</text><text x="586" y="604">NH₃</text><text x="244" y="604">H₂</text></g>
+    <g class="narrow"><text x="708" y="640">NH₃ + H₂</text><text x="1276" y="790">NH₃</text><text x="1084" y="790">NH₃</text><text x="934" y="790">H₂</text></g>
+  </g>
 
   <g class="society">
     <rect x="-3000" y="188" width="6000" height="40" fill="#5b6687" /><path d="M-3000 203H3000" stroke="#fff" stroke-width="3" stroke-dasharray="26 22" opacity=".8" />
@@ -143,13 +176,6 @@ const label =
     </g>
   </g>
 
-  {trips.map((t) => (
-    <g class={t.only} opacity="0">
-      <animateMotion path={t.path} dur={`${t.time}s`} begin={`-${t.at * t.time}s`} repeatCount="indefinite" />
-      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.88;1" dur={`${t.time}s`} begin={`-${t.at * t.time}s`} repeatCount="indefinite" />
-      <use href={`#m-${t.mol}`} />
-    </g>
-  ))}
 </svg>
 <button type="button" aria-label="Pause animation" hidden>
   <svg viewBox="0 0 24 24" aria-hidden="true"><path class="pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" /><path class="play" d="M8 5l11 7-11 7z" /></svg>
@@ -173,7 +199,8 @@ const label =
   .stage { position: absolute; inset: 0; overflow: hidden; }
   .stage > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
   text { font: 700 21px 'Be Vietnam Pro', sans-serif; text-anchor: middle; fill: #0e1650; paint-order: stroke; stroke: #fff; stroke-width: 5px; stroke-linejoin: round; }
-  .out { font-size: 27px; fill: #0b6b45; }
+  .made text { font-size: 24px; fill: #0b6b45; }
+  .start text { text-anchor: end; }
   .pole { font-size: 30px; }
   .use { font-size: 20px; }
   .tank { font-size: 19px; stroke: none; }
@@ -181,6 +208,7 @@ const label =
   .power { stroke: #ffd257; stroke-width: 3.5px; stroke-linecap: round; stroke-dasharray: 1 17; animation: power 1.2s linear infinite; }
   .blades { animation: turn 12s linear infinite; }
   .bubble { animation: rise 4.6s linear infinite; }
+  .stir { transform-box: fill-box; transform-origin: center; animation: stir 1.6s ease-in-out infinite alternate; }
   .ship { animation: bob 4s ease-in-out infinite alternate; }
   .cloud { animation: drift 24s ease-in-out infinite alternate; }
   .late { animation-delay: -12s; }
@@ -189,6 +217,7 @@ const label =
   @keyframes turn { to { transform: rotate(360deg); } }
   @keyframes power { to { stroke-dashoffset: -18; } }
   @keyframes rise { from { transform: translateY(0); opacity: 0; } 15% { opacity: .75; } 85% { opacity: .75; } to { transform: translateY(-200px); opacity: 0; } }
+  @keyframes stir { from { transform: scaleX(1); } to { transform: scaleX(.25); } }
   @keyframes bob { from { transform: translateY(-2px); } to { transform: translateY(3px); } }
   @keyframes drift { from { transform: translateX(-24px); } to { transform: translateX(24px); } }
   .paused * { animation-play-state: paused; }

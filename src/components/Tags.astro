@@ -1,8 +1,0 @@
----
-import { isoDay } from '../lib/data';
-interface Props { kind?: string; end?: Date; sample?: boolean }
-const { kind, end, sample } = Astro.props;
----
-{kind && <span class="tag">{kind}</span>}
-{end && <span class="tag" data-end={isoDay(end)}></span>}
-{sample && <span class="tag sample">Sample</span>}

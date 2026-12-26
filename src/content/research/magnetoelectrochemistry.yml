@@ -1,7 +1,0 @@
-title: Magnetoelectrochemistry
-summary: We use magnetic fields to steer ions and change how electrocatalytic reactions run.
-details: >-
-  A magnetic field pushes on moving ions and stirs the liquid next to the electrode, which brings fresh reactant to the surface. It may also act on magnetic catalysts themselves. We study paramagnetic and ferromagnetic catalysts under a field to separate these effects and to learn when a field improves rate or selectivity.
-image: ../../assets/uploads/topic-magnetoelectrochemistry.png
-imageAlt: Without a magnetic field ions move straight to the electrode, with a field they follow a swirl
-order: 4

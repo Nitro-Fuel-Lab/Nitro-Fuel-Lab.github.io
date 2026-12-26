@@ -1,9 +1,0 @@
----
-import Base from '../../layouts/Base.astro';
-import Feed from '../../components/Feed.astro';
-import { getFeed } from '../../lib/data';
-const items = await getFeed();
----
-<Base title="News & events" intro="Everything new in the lab, most recent first.">
-  <section class="wrap band"><div><Feed items={items} /></div></section>
-</Base>

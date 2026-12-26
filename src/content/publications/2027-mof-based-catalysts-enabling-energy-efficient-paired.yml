@@ -14,7 +14,6 @@ date: 2027-01-01
 volume: "14"
 pages: "101252"
 doi: 10.1016/j.nxener.2026.101252
-topics:
-  - alcohol-electrooxidation
-  - catalyst-materials
+topics: []
 featured: false
+collaborative: true

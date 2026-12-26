@@ -8,7 +8,7 @@ import Tags from '../components/Tags.astro';
 import { getFeed, getPapers, getSite, getTopics } from '../lib/data';
 
 const site = await getSite();
-const feed = (await getFeed()).slice(0, 5);
+const feed = (await getFeed()).filter((item) => !item.collaborative).slice(0, 5);
 const topics = await getTopics();
 const featured = (await getPapers()).filter((p) => p.data.featured).slice(0, 4);
 ---
